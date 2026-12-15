@@ -32,28 +32,34 @@ export default function Home() {
   const [nextId, setNextId] = useState(2);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // Restore saved workloads without synchronous state updates in the effect.
   useEffect(() => {
-    try {
-      const savedData = localStorage.getItem("meterline-workloads");
+    const timer = window.setTimeout(() => {
+      try {
+        const savedData = localStorage.getItem("meterline-workloads");
 
-      if (savedData) {
-        const parsedData = JSON.parse(savedData);
+        if (savedData) {
+          const parsedData = JSON.parse(savedData);
 
-        if (
-          Array.isArray(parsedData.workloads) &&
-          typeof parsedData.nextId === "number"
-        ) {
-          setWorkloads(parsedData.workloads);
-          setNextId(parsedData.nextId);
+          if (
+            Array.isArray(parsedData.workloads) &&
+            typeof parsedData.nextId === "number"
+          ) {
+            setWorkloads(parsedData.workloads);
+            setNextId(parsedData.nextId);
+          }
         }
+      } catch {
+        console.error("Could not load saved workloads.");
+      } finally {
+        setIsLoaded(true);
       }
-    } catch {
-      console.error("Could not load saved workloads.");
-    } finally {
-      setIsLoaded(true);
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
+  // Save workloads whenever they change after initial loading.
   useEffect(() => {
     if (!isLoaded) return;
 
