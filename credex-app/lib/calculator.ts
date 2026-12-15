@@ -12,6 +12,14 @@ export interface CostResult {
   monthlyCost: number;
 }
 
+function isValidPercentage(value: number): boolean {
+  return (
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= 100
+  );
+}
+
 export function calculateWorkloadCost(
   workload: WorkloadLine,
   pricing: ModelPricing[] = modelPricing
@@ -32,21 +40,19 @@ export function calculateWorkloadCost(
     model.outputPrice,
   ];
 
- 
-if (
-  values.some(
+  const hasInvalidValues = values.some(
     (value) => !Number.isFinite(value) || value < 0
-  ) ||
-  workload.repeatedPrefixPercent < 0 ||
-  workload.repeatedPrefixPercent > 100 ||
-  workload.batchEligiblePercent < 0 ||
-  workload.batchEligiblePercent > 100
-) {
-  throw new Error(
-    "Invalid usage or pricing values. Percentages must be between 0 and 100."
   );
-}
 
+  const hasInvalidPercentages =
+    !isValidPercentage(workload.repeatedPrefixPercent) ||
+    !isValidPercentage(workload.batchEligiblePercent);
+
+  if (hasInvalidValues || hasInvalidPercentages) {
+    throw new Error(
+      "Invalid usage or pricing values. Percentages must be between 0 and 100."
+    );
+  }
 
   const totalInputTokens =
     workload.requestsPerMonth * workload.inputTokens;
@@ -63,6 +69,14 @@ if (
     TOKENS_PER_MILLION;
 
   const monthlyCost = inputCost + outputCost;
+
+  if (
+    !Number.isFinite(inputCost) ||
+    !Number.isFinite(outputCost) ||
+    !Number.isFinite(monthlyCost)
+  ) {
+    throw new Error("Calculated cost exceeds supported numeric limits.");
+  }
 
   return {
     modelName: model.name,

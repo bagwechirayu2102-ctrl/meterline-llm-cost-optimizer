@@ -83,4 +83,40 @@ describe("calculateWorkloadCost", () => {
       )
     ).toThrow("Invalid usage or pricing values.");
   });
+
+  it("rejects NaN repeated prefix percentages", () => {
+    expect(() =>
+      calculateWorkloadCost(
+        { ...testWorkload, repeatedPrefixPercent: NaN },
+        testPricing
+      )
+    ).toThrow("Invalid usage or pricing values.");
+  });
+
+  it("rejects infinite batch eligibility percentages", () => {
+    expect(() =>
+      calculateWorkloadCost(
+        { ...testWorkload, batchEligiblePercent: Infinity },
+        testPricing
+      )
+    ).toThrow("Invalid usage or pricing values.");
+  });
+
+  it("rejects percentages below zero", () => {
+    expect(() =>
+      calculateWorkloadCost(
+        { ...testWorkload, repeatedPrefixPercent: -1 },
+        testPricing
+      )
+    ).toThrow("Invalid usage or pricing values.");
+  });
+
+  it("rejects percentages above 100", () => {
+    expect(() =>
+      calculateWorkloadCost(
+        { ...testWorkload, batchEligiblePercent: 101 },
+        testPricing
+      )
+    ).toThrow("Invalid usage or pricing values.");
+  });
 });
