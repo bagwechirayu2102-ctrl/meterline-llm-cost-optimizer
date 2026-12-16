@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { modelPricing } from "@/lib/pricing";
 import { calculateTotalCost } from "@/lib/calculator";
 import { getModelRecommendations } from "@/lib/optimizer";
+import IntakePanel from "./IntakePanel";
 import type {
   WorkloadLine,
   TaskType,
@@ -301,7 +302,11 @@ export default function Home() {
               estimated monthly API costs.
             </p>
           </div>
-
+<IntakePanel
+  onAddWorkload={(workload) => {
+    setWorkloads((current) => [...current, workload]);
+  }}
+/>
           <div className="space-y-7">
             {workloads.map((workload, index) => (
               <div
