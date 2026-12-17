@@ -1,71 +1,135 @@
 # Meterline – Development Build Log
 
-This document records the development progress of Meterline during the Credex Web Development Internship assignment.
+## Day 1 — 2026-12-11
 
-## Day 1 – 11 December 2026
+**Hours worked:** Not tracked
 
-**Focus:** Assignment review and project setup.
+**Shipped today:**
+- Reviewed the Meterline LLM Cost Optimizer assignment and its requirements.
+- Planned the project structure and selected Next.js, React, TypeScript and Tailwind CSS.
+- Started setting up the development environment and application foundation.
 
-- Received and reviewed the Credex internship assignment.
-- Studied the required features and technical expectations.
-- Selected Next.js, React, TypeScript, and Tailwind CSS.
-- Started setting up the project structure.
-- Planned the workload input and cost calculation architecture.
+**Learned:**
+- How to break a product assignment into smaller development tasks.
+- The importance of planning the architecture before implementing features.
 
-## Day 2 – 12 December 2026
+**Stuck on:**
+- Understanding the full scope of the assignment and deciding which features to prioritize.
 
-**Focus:** Workload input and cost calculation.
+**Tomorrow:**
+- Build the workload input interface and begin implementing cost calculations.
 
-- Developed the initial workload input interface.
-- Added fields for monthly requests and average input/output tokens.
-- Added provider, task type, and quality requirement selections.
-- Created shared TypeScript interfaces.
-- Started the model pricing catalogue.
-- Implemented initial monthly cost calculation logic.
+## Day 2 — 2026-12-12
 
-## Day 3 – 13 December 2026
+**Hours worked:** Not tracked
 
-**Focus:** Optimization logic and automated testing.
+**Shipped today:**
+- Worked on the workload input interface.
+- Added workload fields for request volume, input tokens, output tokens, provider and model selection.
+- Started implementing the cost calculation logic.
 
-- Developed model optimization logic.
-- Implemented caching, batch processing, routing, and committed-capacity estimation modules.
-- Configured Vitest for automated testing.
-- Added tests for cost calculations and optimization strategies.
-- Continued improving the application structure.
+**Learned:**
+- How workload inputs affect estimated LLM usage costs.
+- How to organize application data using TypeScript.
 
-## Day 4 – 14 December 2026
+**Stuck on:**
+- Structuring the calculation logic and connecting user inputs to the results.
 
-**Focus:** Interface improvements and verification.
+**Tomorrow:**
+- Improve the cost engine and begin implementing optimization recommendations.
 
-- Improved the workload and results interface.
-- Implemented browser local-storage persistence.
-- Refined the cost calculation and optimization flow.
-- Expanded automated test coverage.
-- Reviewed the application build and project configuration.
+## Day 3 — 2026-12-13
 
-## Day 5 – 15 December 2026
+**Hours worked:** Not tracked
 
-**Focus:** Code quality, GitHub, and documentation.
+**Shipped today:**
+- Worked on model optimization and combined optimization logic.
+- Added cost-saving calculations involving model selection and optimization opportunities.
+- Set up automated testing with Vitest.
+- Continued building the project documentation and GitHub repository.
 
-- Initialized Git and configured the public GitHub repository.
-- Published the project to GitHub.
-- Fixed an ESLint issue related to workload restoration.
-- Confirmed ESLint completed without errors.
-- Successfully ran the automated test suite with 25 tests passing.
-- Created README.md and ARCHITECTURE.md.
-- Started preparing the remaining assignment documentation.
+**Learned:**
+- How to separate calculation logic into reusable modules.
+- Why automated tests are important for financial calculations.
 
-## Day 6 – 16 December 2026
+**Stuck on:**
+- Making optimization calculations reliable and avoiding incorrect or duplicated savings estimates.
 
-**Focus:** Further development and completion.
+**Tomorrow:**
+- Improve the calculator interface, validation and workload persistence.
 
-- Planned further implementation and verification of the remaining assignment requirements.
-- Progress and completed work will be recorded after development.
+## Day 4 — 2026-12-14
+
+**Hours worked:** Not tracked
+
+**Shipped today:**
+- Improved the calculator interface and workload management.
+- Worked on saving workload data in browser local storage.
+- Improved input validation and calculation reliability.
+- Continued running automated tests and fixing development issues.
+
+**Learned:**
+- How local storage can preserve user data between page reloads.
+- How validation improves the reliability of user-facing tools.
+
+**Stuck on:**
+- Verifying that the different optimization calculations and interface components work together correctly.
+
+**Tomorrow:**
+- Improve code quality, prepare project documentation and work on the plain-English intake feature.
+
+## Day 5 — 2026-12-15
+
+**Hours worked:** Not tracked
+
+**Shipped today:**
+- Improved project documentation and GitHub repository organization.
+- Implemented a rule-based plain-English workload intake prototype.
+- Added parsing for workload details such as request volume, token counts, provider, task type and quality requirement.
+- Added an editable preview so users can review extracted values before adding them to the calculator.
+- Added tests for the intake functionality.
+- Committed and pushed the intake prototype to GitHub.
+
+**Learned:**
+- How to parse structured information from plain-English descriptions using application logic.
+- Why users should be able to review and correct automatically extracted values.
+- The importance of clearly distinguishing a rule-based prototype from an actual LLM integration.
+
+**Stuck on:**
+- Handling variations in natural-language input and deciding how to communicate unsupported or missing information.
+
+**Tomorrow:**
+- Verify the production deployment, run final checks and improve the remaining documentation.
+
+## Day 6 — 2026-12-16
+
+**Hours worked:** Not tracked
+
+**Shipped today:**
+- Verified that the deployed application was working on Vercel.
+- Tested the plain-English intake flow on the live website.
+- Ran TypeScript type checking successfully.
+- Ran ESLint successfully.
+- Ran the automated test suite successfully, with 41 tests passing across 5 test files.
+- Completed a successful Next.js production build.
+- Updated the architecture documentation to reflect the implemented application and its current limitations.
+
+**Learned:**
+- How to verify an application through type checking, linting, automated tests and production builds.
+- Why technical documentation must accurately describe implemented features and known limitations.
+- The difference between a working prototype and a complete production-ready product.
+
+**Stuck on:**
+- Some assignment requirements remain incomplete, including real LLM integration, backend lead capture, shareable reports and additional documentation and testing requirements.
+
+**Tomorrow:**
+- Review the remaining assignment requirements, complete the outstanding documentation and prepare the final submission.
 
 ## Development Notes
 
-The project is under active development. Features such as AI-powered workload intake, backend lead capture, shareable reports, and production deployment still require implementation.
-
-Pricing values are provisional demonstration estimates and require verification against official provider sources.
-
-This document will be updated to reflect actual completed work.
+- The application is deployed on Vercel.
+- The plain-English intake feature currently uses a rule-based parser and does not call an external LLM.
+- Pricing figures are provisional estimates and should not be treated as verified live provider prices.
+- Workload data is currently stored in browser local storage.
+- Backend lead capture, transactional email and public shareable reports are not implemented.
+- The project is still a prototype, and remaining assignment requirements should be clearly identified rather than described as completed.
